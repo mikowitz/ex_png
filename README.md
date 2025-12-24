@@ -48,8 +48,8 @@ Images can be created by decoding an existing PNG file
 by passing in a list of rows of `ExPng.Pixel` structs
 
     image = ExPng.Image.new([
-        [ExPng.Pixel.rgb(100, 200, 200), ExPng.Pixel.rgb(0, 100, 100)],
-        [ExPng.Pixel.rgb(50, 100, 200), ExPng.Pixel.rgb(0, 75, 43)],
+        [ExPng.Color.rgb(100, 200, 200), ExPng.Color.rgb(0, 100, 100)],
+        [ExPng.Color.rgb(50, 100, 200), ExPng.Color.rgb(0, 75, 43)],
     ])
 
 or by creating a blank image with a given width and height
@@ -65,10 +65,10 @@ change the underlying pixels, so be careful as changes cannot be undone.
     image = ExPng.Image.new(32, 32)
 
     # Draws a pixel with the given color at the given coordinate
-    image = ExPng.Image.draw(image, {5, 8}, ExPng.Pixel.rgb(0, 100, 200))
+    image = ExPng.Image.draw(image, {5, 8}, ExPng.Color.rgb(0, 100, 200))
 
     # Draws a line between two points.
-    image = ExPng.Image.line(image, {0, 0}, {15, 8}, ExPng.Pixel.black())
+    image = ExPng.Image.line(image, {0, 0}, {15, 8}, ExPng.Color.black())
 
     # Sets a single pixel to opaque white
     image = ExPng.Image.clear(image, {0, 0})
